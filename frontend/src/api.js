@@ -1,4 +1,4 @@
-// Même origine en production : Flask sert aussi le frontend.
+// En production, VITE_API_URL pointe vers l'API Render.
 // En développement, Vite utilise son proxy vers localhost:5000.
 const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 

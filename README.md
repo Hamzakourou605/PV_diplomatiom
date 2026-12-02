@@ -27,10 +27,23 @@ Tests : `cd backend && python -m pytest -q`
 - Modèle Word (logo) : `backend/assets/base.docx`.
 
 ## Déploiement sur Render
-1. Poussez le dépôt sur GitHub.
-2. Dans Render, ouvrez le Blueprint lié au dépôt puis choisissez **Sync / Apply** pour appliquer les changements de `render.yaml`. Le Blueprint crée le backend `pv-diplomes-api` et le site statique `pv-diplomes-web`.
-3. Le frontend appelle `https://pv-diplomes-api.onrender.com`; l'API autorise l'origine du site `https://pv-diplomes-web.onrender.com`.
-4. Les deux services redéploient automatiquement les prochains commits.
+Créer les deux services **manuellement** depuis le tableau de bord Render (pas de Blueprint).
+
+### API Flask
+1. **New → Web Service**, choisissez le dépôt GitHub et la branche `main`.
+2. `Root Directory` : `backend`.
+3. `Build Command` : `pip install -r requirements.txt`.
+4. `Start Command` : `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120`.
+5. Ajoutez la variable `FRONTEND_ORIGIN` avec l'URL HTTPS exacte du site statique, puis créez le service.
+6. Après déploiement, vérifiez `https://<URL-API>/api/health` : la réponse doit être `{"status":"ok"}`.
+
+### Site React existant
+1. Ouvrez **pv-diplomes-web → Settings → Environment**.
+2. Ajoutez `VITE_API_URL` avec l'URL HTTPS exacte de l'API, sans `/` final.
+3. Vérifiez `Root Directory` : `frontend`; `Build Command` : `npm install && npm run build`; `Publish Directory` : `dist`.
+4. Lancez **Manual Deploy → Clear build cache & deploy** pour intégrer l'URL API au frontend.
+
+Sans un service Web API actif, le site statique seul ne peut pas traiter les fichiers Excel et affiche `Failed to fetch`.
 
 ## CI/CD GitHub Actions (`.github/workflows/ci.yml`)
 - Sur chaque push/PR : tests backend + build frontend.
