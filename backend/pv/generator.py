@@ -58,10 +58,6 @@ def group_rows(rows, by_edition_date=False):
 
 # ───────────────────────── textes ─────────────────────────
 def _programme(g):
-    if g["code"] and g["filiere"]:
-        return f"{g['code']} « {g['filiere']} »"
-    if g["filiere"]:
-        return f"« {g['filiere']} »"
     return g["code"]
 
 
@@ -141,9 +137,7 @@ def build_texts(g, kind, opts):
     # ── réimpression ──
     title = "PV de réimpression des diplômes" if plural else "PV de réimpression de diplôme"
     nom = _laureat(rs)
-    prog = f" de la filière {g['filiere']}" if g["filiere"] else ""
-    if g["code"]:
-        prog += f" ({g['code']})"
+    prog = f" de la filière {g['code']}" if g["code"] else ""
     annee = f" de l'année {g['annee']}" if g["annee"] else ""
     art = "les" if plural else {"lauréate": "la", "lauréat": "le"}.get(nom, "le/la")
     heading = [f"Concernant {art} {nom}{prog}{annee}"]
@@ -154,7 +148,7 @@ def build_texts(g, kind, opts):
 
     nouveaux = [r["nouveau_serie"] for r in rs if r["nouveau_serie"]]
     if len(nouveaux) < n:
-        warnings.append(f"{n - len(nouveaux)} diplôme(s) sans « Nouveau N° de série » dans l'Excel.")
+        warnings.append(f"{n - len(nouveaux)} diplôme(s) sans Nouveau N° de série dans l'Excel.")
     nouveaux_txt = listing(nouveaux) if nouveaux else "à renseigner"
 
     cause_txt = motifs.cause(g["cat"]["key"], ctx)

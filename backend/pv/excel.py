@@ -38,7 +38,7 @@ def _find_header(wb):
             names = [norm(c) for c in row]
             if "ancien n de serie" in names:
                 return ws, i, names
-    raise ValueError("Colonne « Ancien N° de Série » introuvable dans le fichier Excel.")
+    raise ValueError("Colonne Ancien N° de Série introuvable dans le fichier Excel.")
 
 
 def parse_workbook(data: bytes):

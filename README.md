@@ -32,6 +32,8 @@ Tests : `cd backend && python -m pytest -q`
 3. Après la création, sur `pv-diplomes-web`, définissez **VITE_API_URL** sur l'URL HTTPS exacte de l'API, puis redéployez le site.
 4. Sur `pv-diplomes-api`, définissez **FRONTEND_ORIGIN** sur l'URL HTTPS exacte du site statique.
 
+Pour les noms Render par défaut `pv-diplomes-web.onrender.com` et `pv-diplomes-api.onrender.com`, le frontend possède déjà une URL API de secours. Après modification du code, poussez sur GitHub puis redéployez le service statique.
+
 ## CI/CD GitHub Actions (`.github/workflows/ci.yml`)
 - Sur chaque push/PR : tests backend + build frontend.
 - Sur `main` (si tout est vert et le déploiement activé) : appel des **Deploy Hooks** Render pour l'API et le site.

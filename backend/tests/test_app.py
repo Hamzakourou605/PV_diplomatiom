@@ -7,6 +7,7 @@ import pytest
 
 from app import app
 from pv.text import compress, listing
+from pv.generator import build_texts
 
 SAMPLE = Path(__file__).parent / "sample.xlsx"
 
@@ -47,3 +48,28 @@ def test_generate_all(client, parsed):
 
 def test_no_rows(client):
     assert client.post("/api/generate", json={"rows": []}).status_code == 400
+
+
+def test_programme_uses_only_abbreviation():
+    g = {
+        "rows": [{
+            "ancien_serie": "001",
+            "nouveau_serie": "002",
+            "ancien_diplome": "100",
+            "nouveau_diplome": "101",
+            "genre": "M",
+            "filiere": "Sciences Mathématiques",
+            "code": "SM",
+        }],
+        "cat": {"key": "duplicata", "family": "remplacement"},
+        "code": "SM",
+        "filiere": "Sciences Mathématiques",
+        "annee": "2026",
+        "motif": "Duplicata",
+        "date_edition": "",
+    }
+    texts = build_texts(g, "reimpression", {"date": "2026-11-25"})
+    assert "de la filière SM" in texts["heading"][0]
+    assert "Sciences Mathématiques" not in " ".join(texts["heading"])
+    assert "«" not in str(texts)
+    assert "»" not in str(texts)

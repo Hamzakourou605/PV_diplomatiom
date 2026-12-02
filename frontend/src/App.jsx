@@ -112,7 +112,7 @@ export default function App() {
               <input placeholder="Recherche (nom, série, motif)" value={filters.q}
                 onChange={(e) => setFilters({ ...filters, q: e.target.value })} />
               <label><input type="checkbox" checked={filters.sansPV}
-                onChange={(e) => setFilters({ ...filters, sansPV: e.target.checked })} /> « Sans PV » seulement</label>
+                onChange={(e) => setFilters({ ...filters, sansPV: e.target.checked })} /> Sans PV seulement</label>
               <button onClick={() => selectVisible(true)}>Tout cocher (filtre)</button>
               <button onClick={() => selectVisible(false)}>Tout décocher</button>
             </div>
@@ -141,7 +141,7 @@ export default function App() {
               </table>
             </div>
             {unknownGender > 0 && (
-              <p className="warntext">{unknownGender} ligne(s) sans genre : le PV dira « lauréat(e) ». Choisissez Fille/Garçon.</p>
+              <p className="warntext">{unknownGender} ligne(s) sans genre : le PV dira lauréat(e). Choisissez Fille/Garçon.</p>
             )}
           </section>
 
@@ -181,7 +181,7 @@ export default function App() {
           {groups.map((g) => (
             <details key={g.key}>
               <summary>
-                <b>{g.code || g.filiere || "Sans filière"}</b> · {g.annee || "—"} · {g.categorie} · {g.count} diplôme(s)
+                <b>{g.code || "Sans filière"}</b> · {g.annee || "—"} · {g.categorie} · {g.count} diplôme(s)
                 {[...g.annulation.warnings, ...g.reimpression.warnings].length > 0 && <span className="warntext"> ⚠</span>}
               </summary>
               {opts.types.map((t) => (

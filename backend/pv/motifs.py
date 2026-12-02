@@ -54,7 +54,7 @@ def _lower_first(s):
 
 
 def cause(key, ctx):
-    """Complément de « Suite à … » (sans la majuscule)."""
+    """Complément de Suite à … (sans la majuscule)."""
     promo = _promo(ctx)
     m = ctx.get("motif", "")
     sur = f"figurant sur les diplômes{promo}"
@@ -73,7 +73,7 @@ def cause(key, ctx):
         "intitule": f"une erreur dans l’intitulé de la filière {sur}",
         "date_jury": f"une erreur de saisie de la date du jury {sur} ({_lower_first(m)})",
         "duplicata": f"une demande de duplicata pour perte de diplôme{promo}",
-    }.get(key, f"la constatation du motif suivant, relatif aux diplômes{promo} : « {m} »")
+    }.get(key, f"la constatation du motif suivant, relatif aux diplômes{promo} : {m}")
 
 
 # complément de « Nous avons donc procédé … et à la réimpression »
