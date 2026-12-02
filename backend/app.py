@@ -1,12 +1,14 @@
 import os
+from pathlib import Path
 
-from flask import Flask, jsonify, request, send_file
+from flask import Flask, jsonify, request, send_file, send_from_directory
 
 from pv import excel, generator
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 15 * 1024 * 1024
 ORIGIN = os.getenv("FRONTEND_ORIGIN", "*")
+FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 
 
 @app.after_request
@@ -62,6 +64,19 @@ def generate():
         return err
     return send_file(generator.generate_zip(rows, opts), mimetype="application/zip",
                      as_attachment=True, download_name="PV_diplomes.zip")
+
+
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def frontend(path):
+    if path.startswith("api/"):
+        return jsonify(error="Route API introuvable."), 404
+    if not FRONTEND_DIST.is_dir():
+        return "Frontend non construit.", 503
+    file_path = FRONTEND_DIST / path
+    if path and file_path.is_file():
+        return send_from_directory(FRONTEND_DIST, path)
+    return send_from_directory(FRONTEND_DIST, "index.html")
 
 
 if __name__ == "__main__":

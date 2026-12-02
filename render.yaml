@@ -5,23 +5,10 @@ services:
     runtime: python
     rootDir: backend
     plan: free
-    buildCommand: pip install -r requirements.txt
+    buildCommand: cd ../frontend && npm install && npm run build && cd ../backend && pip install -r requirements.txt
     startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
     healthCheckPath: /api/health
-    autoDeploy: false          # le déploiement est déclenché par GitHub Actions (après les tests)
+    autoDeploy: false
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.3
-      - key: FRONTEND_ORIGIN   # à remplacer par l'URL exacte du site statique
-        value: "*"
-
-  - type: web
-    name: pv-diplomes-web
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    autoDeploy: false
-    envVars:
-      - key: VITE_API_URL      # URL du service API, ex: https://pv-diplomes-api.onrender.com
-        sync: false

@@ -1,11 +1,6 @@
-// En dev : proxy Vite -> Flask.
-// En prod : utiliser la variable Render si elle existe, sinon l'API nommee dans render.yaml.
-const configuredBase = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
-const productionBase =
-  typeof window !== "undefined" && window.location.hostname === "pv-diplomes-web.onrender.com"
-    ? "https://pv-diplomes-api.onrender.com"
-    : "";
-const BASE = configuredBase || productionBase;
+// Même origine en production : Flask sert aussi le frontend.
+// En développement, Vite utilise son proxy vers localhost:5000.
+const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 async function check(res) {
   if (res.ok) return res;

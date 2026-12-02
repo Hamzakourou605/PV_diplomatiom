@@ -28,11 +28,8 @@ Tests : `cd backend && python -m pytest -q`
 
 ## Déploiement sur Render
 1. Poussez le dépôt sur GitHub.
-2. Render → **New → Blueprint** → choisissez le dépôt. `render.yaml` crée deux services : `pv-diplomes-api` (Web Service Flask) et `pv-diplomes-web` (Static Site React).
-3. Après la création, sur `pv-diplomes-web`, définissez **VITE_API_URL** sur l'URL HTTPS exacte de l'API, puis redéployez le site.
-4. Sur `pv-diplomes-api`, définissez **FRONTEND_ORIGIN** sur l'URL HTTPS exacte du site statique.
-
-Pour les noms Render par défaut `pv-diplomes-web.onrender.com` et `pv-diplomes-api.onrender.com`, le frontend possède déjà une URL API de secours. Après modification du code, poussez sur GitHub puis redéployez le service statique.
+2. Render → **New → Blueprint** → choisissez le dépôt. `render.yaml` crée un seul Web Service Flask qui construit puis sert aussi l'interface React.
+3. Le frontend utilise les routes `/api` sur la même origine : aucune configuration `VITE_API_URL` ni CORS n'est nécessaire.
 
 ## CI/CD GitHub Actions (`.github/workflows/ci.yml`)
 - Sur chaque push/PR : tests backend + build frontend.
